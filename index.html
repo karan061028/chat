@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Next Gen Chat Experience</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #030712;
+      overflow-x: hidden;
+      color: white;
+      font-family: 'Space Grotesk', sans-serif;
+      position: relative;
+    }
+
+    
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: move 12s infinite alternate ease-in-out;
+    }
+
+    .aurora1 {
+      width: 500px;
+      height: 500px;
+      background: #10b981;
+      top: -150px;
+      left: -100px;
+    }
+
+    .aurora2 {
+      width: 450px;
+      height: 450px;
+      background: #06b6d4;
+      bottom: -150px;
+      right: -100px;
+    }
+
+    .aurora3 {
+      width: 350px;
+      height: 350px;
+      background: #8b5cf6;
+      top: 40%;
+      left: 40%;
+    }
+
+    @keyframes move {
+      from {
+        transform: translateY(0px) translateX(0px);
+      }
+      to {
+        transform: translateY(40px) translateX(30px);
+      }
+    }
+
+    
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.4s ease;
+    }
+
+    .glass:hover {
+      border-color: rgba(16,185,129,0.4);
+      transform: translateY(-6px);
+    }
+
+    
+    .glow {
+      box-shadow:
+        0 0 60px rgba(16,185,129,0.2),
+        0 0 120px rgba(16,185,129,0.1);
+    }
+
+  
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    
+    .shine::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+      );
+      transform: translateX(-100%);
+      transition: 1s;
+    }
+
+    .shine:hover::before {
+      transform: translateX(100%);
+    }
+
+    
+    .chat-card {
+      background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.03)
+      );
+    }
+
+   
+    .message {
+      transition: 0.3s;
+    }
+
+    .message:hover {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+
+<body>
+
+  
+  <div class="aurora aurora1"></div>
+  <div class="aurora aurora2"></div>
+  <div class="aurora aurora3"></div>
+
+  
+  <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+
+    <div class="max-w-7xl w-full grid lg:grid-cols-2 gap-8 items-center relative z-10">
+
+      
+      <div>
+
+        
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 text-sm">
+          ⚡ Powered by MERN + Socket.io
+        </div>
+
+        
+        <p class="uppercase tracking-[0.3em] text-green-400 text-sm mb-5">
+          FAST • SECURE • REALTIME
+        </p>
+
+        
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mb-8">
+
+          <span class="text-white">
+            Next Gen
+          </span>
+
+          <br>
+
+          <span class="bg-gradient-to-r from-green-400 via-cyan-400 to-emerald-300 bg-clip-text text-transparent animate-pulse">
+            Chat Experience
+          </span>
+
+        </h1>
+
+       
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
+          A sleek and modern realtime messaging platform with instant chat,
+          authentication, emoji support, file sharing, voice messages,
+          typing indicators, read receipts, and a beautiful responsive interface.
+        </p>
+
+        
+        <div class="flex flex-wrap gap-5">
+
+         
+          <a
+            href="https://chatt-app-cyan.vercel.app/"
+            target="_blank"
+            class="shine group relative overflow-hidden px-10 py-5 rounded-2xl bg-gradient-to-r from-green-400 to-emerald-500 text-black font-bold text-lg transition duration-500 hover:scale-105 hover:shadow-[0_0_60px_rgba(16,185,129,0.6)]"
+          >
+            <span class="relative z-10">
+              🚀 Live Demo
+            </span>
+          </a>
+
+          
+          <a
+            href="https://github.com/karan061028/chatt-app"
+            target="_blank"
+            class="glass px-10 py-5 rounded-2xl hover:bg-white/10 transition text-lg"
+          >
+            💻 GitHub
+          </a>
+
+        </div>
+
+        
+        <div class="flex flex-wrap gap-3 mt-12">
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            React
+          </span>
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            Node.js
+          </span>
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            Express
+          </span>
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            MongoDB
+          </span>
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            Socket.io
+          </span>
+
+          <span class="glass px-4 py-2 rounded-full text-sm">
+            Tailwind CSS
+          </span>
+
+        </div>
+      </div>
+
+      
+      <div class="relative floating">
+
+       
+        <div class="absolute -top-5 -right-5 glass px-4 py-3 rounded-2xl text-sm animate-bounce">
+          🔥 10k+ Messages Sent
+        </div>
+
+        
+        <div class="chat-card glass rounded-[35px] p-5 glow shadow-2xl hover:scale-[1.02] transition duration-500">
+
+         
+          <div class="flex items-center justify-between bg-[#0f172a] rounded-2xl p-4 mb-5">
+
+            <div class="flex items-center gap-3">
+
+              <div class="w-12 h-12 rounded-full bg-green-500"></div>
+
+              <div>
+                <h3 class="font-semibold text-lg">
+                  Karan
+                </h3>
+
+                <p class="text-green-400 text-sm">
+                  online
+                </p>
+              </div>
+
+            </div>
+
+            <div class="text-2xl">
+              📞
+            </div>
+
+          </div>
+
+          <!-- MESSAGES -->
+          <div class="space-y-4">
+
+            <div class="flex">
+              <div class="message bg-[#1e293b] p-4 rounded-2xl rounded-bl-sm max-w-[75%]">
+                Hey 👋
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <div class="message bg-green-500 text-black p-4 rounded-2xl rounded-br-sm max-w-[75%]">
+                Realtime chat working perfectly 🚀
+              </div>
+            </div>
+
+            <div class="flex">
+              <div class="message bg-[#1e293b] p-4 rounded-2xl rounded-bl-sm max-w-[75%]">
+                Audio, files, emojis and more 🔥
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <div class="message bg-green-500 text-black p-4 rounded-2xl rounded-br-sm max-w-[75%]">
+                Mobile responsive too 📱
+              </div>
+            </div>
+
+          </div>
+
+          
+          <div class="mt-6 flex items-center gap-3">
+
+            <div class="flex-1 bg-[#0f172a] rounded-full px-5 py-4 text-gray-400">
+              Type a message...
+            </div>
+
+            <button class="w-14 h-14 rounded-full bg-green-500 text-black text-xl font-bold hover:scale-110 transition">
+              ➤
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="w-full flex justify-center py-10">
+    <div class="w-[200px] h-[2px] bg-gradient-to-r from-transparent via-green-400 to-transparent"></div>
+  </div>
+
+  
+  <section class="py-24 px-6 relative z-10">
+
+    <h2 class="text-5xl font-bold text-center mb-20">
+      Features ✨
+    </h2>
+
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">⚡</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Instant Messaging
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Realtime communication powered by Socket.io.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">📁</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          File Sharing
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Share files, images and media instantly.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">🎤</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Voice Messages
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Record and send audio messages in realtime.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">😊</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Emoji Support
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Interactive emoji picker for expressive chats.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">📱</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Responsive UI
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Beautifully optimized for mobile and desktop.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <div class="text-5xl mb-5">🔒</div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Authentication
+        </h3>
+
+        <p class="text-gray-400 leading-relaxed">
+          Secure login/signup system using JWT.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <footer class="border-t border-white/10 py-10 text-center text-gray-500 relative z-10">
+    Built with ❤️ by Karan using MERN Stack & Socket.io
+  </footer>
+
+  
+  <script>
+    document.addEventListener("mousemove", (e) => {
+
+      const glow = document.createElement("div");
+
+      glow.style.position = "fixed";
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+      glow.style.width = "10px";
+      glow.style.height = "10px";
+      glow.style.borderRadius = "50%";
+      glow.style.background = "rgba(16,185,129,0.5)";
+      glow.style.pointerEvents = "none";
+      glow.style.filter = "blur(6px)";
+      glow.style.zIndex = "9999";
+
+      document.body.appendChild(glow);
+
+      setTimeout(() => {
+        glow.remove();
+      }, 400);
+
+    });
+  </script>
+
+</body>
+</html>
